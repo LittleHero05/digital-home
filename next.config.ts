@@ -3,12 +3,9 @@ import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
-  images: {
-    // Substack post covers, shown on the blog page.
-    remotePatterns: [
-      { protocol: "https", hostname: "substack-post-media.s3.amazonaws.com" },
-      { protocol: "https", hostname: "substackcdn.com" },
-    ],
+  // The sudoku moved into the archive; keep old links working.
+  async redirects() {
+    return [{ source: "/sudoku", destination: "/archive/sudoku", permanent: true }];
   },
 };
 

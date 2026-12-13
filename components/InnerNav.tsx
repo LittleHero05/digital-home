@@ -4,6 +4,7 @@ const links = [
   ["projects", "/projects"],
   ["gallery", "/gallery"],
   ["blog", "/blog"],
+  ["library", "/library"],
   ["about", "/about"],
 ] as const;
 

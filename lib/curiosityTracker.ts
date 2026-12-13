@@ -1,5 +1,5 @@
 // The curiosity tracker lives in the visitor's browser (localStorage).
-// /sudoku writes to it when a daily puzzle is solved; the home page reads it.
+// /archive/sudoku writes to it when a daily puzzle is solved; the /archive page shows it.
 
 export const TRACKER_SIZE = 9;
 const STORAGE_KEY = "curiosity-tracker";

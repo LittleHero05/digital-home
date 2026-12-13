@@ -1,4 +1,4 @@
-// Sudoku helpers shared by the /sudoku page and scripts/sudoku.ts.
+// Sudoku helpers shared by the /archive/sudoku page and scripts/sudoku.ts.
 // A grid is 81 numbers in reading order; 0 means empty.
 
 export type Grid = number[];

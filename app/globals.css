@@ -2477,55 +2477,385 @@ video.album-media {
   }
 }
 
-/* Blog: Substack posts as taped note cards, plus a subscribe card */
+/* Blog: plain posts in full, with a margin of recent posts, tags and years */
 .spread-blog {
   min-height: 0;
 }
 
-.subscribe-card {
-  position: relative;
-  max-width: 400px;
-  margin-top: 44px;
-  padding: 20px 22px 18px;
-  border: 1px solid var(--blue);
-  background: var(--yellow);
-  box-shadow: 4px 4px 0 color-mix(in srgb, var(--blue) 18%, transparent);
-  rotate: -0.8deg;
+.blog-sidebar {
+  display: grid;
+  gap: 32px;
+  max-width: 320px;
+  margin-top: 48px;
 }
 
-.subscribe-tape {
-  position: absolute;
-  top: -12px;
-  left: 28px;
-  width: 80px;
-  height: 22px;
-  background: var(--pink);
-  opacity: 0.9;
-  rotate: -4deg;
-}
-
-.subscribe-card h2 {
+.blog-sidebar ul,
+.blog-years {
+  display: grid;
+  gap: 6px;
   margin: 0;
-  font-size: 1.1rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-source-serif), Georgia, serif;
+  line-height: 1.35;
+}
+
+.blog-sidebar a,
+.blog-years a {
+  text-decoration: none;
+}
+
+.blog-sidebar a:hover,
+.blog-sidebar a:focus-visible,
+.blog-years a:hover,
+.blog-years a:focus-visible {
+  text-decoration: underline;
+}
+
+.blog-sidebar-title {
+  margin: 0 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--blue);
+  font-size: 0.95rem;
   font-weight: 700;
 }
 
-.subscribe-card p {
-  margin: 6px 0 12px;
+.blog-sidebar-title a {
+  color: var(--ink);
+}
+
+.blog-sidebar-tags {
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+}
+
+.blog-count {
+  color: color-mix(in srgb, var(--ink) 60%, transparent);
+  font-size: 0.85em;
+}
+
+.blog-years {
+  margin-top: 36px;
+  font-size: 1.15rem;
+}
+
+.blog-lede {
+  margin: 0 0 40px;
   font-family: var(--font-source-serif), Georgia, serif;
-  font-size: 0.95rem;
-  line-height: 1.45;
+  font-style: italic;
 }
 
-.subscribe-embed {
-  display: block;
-  width: 100%;
-  height: 150px;
-  border: 1px solid color-mix(in srgb, var(--blue) 40%, transparent);
+.post-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 64px;
+}
+
+/* Grid items grow to fit their widest line by default; this keeps a long
+   code line scrolling inside its box instead of pushing the page wider. */
+.post-entry,
+.post-body {
+  min-width: 0;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  margin: 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--blue);
+  color: var(--blue);
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+.post-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+
+.post-sample {
+  margin-left: auto;
+  padding: 0 8px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.75rem;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.post-entry-title {
+  margin: 12px 0 18px;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.post-entry-title a {
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 85% / 0% 45%;
+}
+
+.post-entry-title a:hover,
+.post-entry-title a:focus-visible {
+  background-size: 100% 45%;
+}
+
+.post-page-title {
+  margin: 14px 0 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.05;
+}
+
+.post-back {
+  margin: 28px 0 0;
+  font-weight: 700;
+}
+
+.spread-post .blog-sidebar {
+  margin-top: 56px;
+}
+
+/* The text of a post (Markdown) */
+.post-body {
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 1.06rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.post-body > :first-child {
+  margin-top: 0;
+}
+
+.post-body p,
+.post-body ul,
+.post-body ol,
+.post-body blockquote,
+.post-body pre {
+  margin: 0 0 1.1em;
+}
+
+.post-body h2,
+.post-body h3 {
+  margin: 1.8em 0 0.5em;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.25;
+}
+
+.post-body h2 {
+  font-size: 1.3rem;
+}
+
+.post-body h3 {
+  font-size: 1.1rem;
+}
+
+.post-body ul,
+.post-body ol {
+  padding-left: 1.3em;
+}
+
+.post-body li + li {
+  margin-top: 0.3em;
+}
+
+.post-body blockquote {
+  padding: 4px 0 4px 16px;
+  border-left: 3px solid var(--yellow);
+  font-style: italic;
+}
+
+.post-body img {
+  max-width: 100%;
+  height: auto;
+  border: 6px solid var(--paper);
+  outline: 1px solid var(--blue);
+}
+
+.post-body code {
+  padding: 0 4px;
+  background: color-mix(in srgb, var(--yellow) 70%, transparent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.post-body pre {
+  overflow-x: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--blue);
   background: var(--paper);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
-.post-list {
+.post-body pre code {
+  padding: 0;
+  background: none;
+}
+
+.post-body hr {
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px dashed var(--blue);
+}
+
+/* Lists of posts (tag pages and the archive) */
+.post-index {
+  display: grid;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-index-title {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.post-index-title:hover,
+.post-index-title:focus-visible {
+  text-decoration: underline;
+}
+
+.post-index-summary {
+  margin: 6px 0 0;
+  font-family: var(--font-source-serif), Georgia, serif;
+  line-height: 1.5;
+}
+
+.blog-year-list {
+  display: grid;
+  gap: 48px;
+}
+
+.blog-year {
+  margin: 0 0 18px;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.tag-index {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-index-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  column-gap: 16px;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tag-index-row .index-leader {
+  margin-top: 0;
+}
+
+.tag-index-label {
+  background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 85% / 0% 45%;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.tag-index-row:hover .tag-index-label,
+.tag-index-row:focus-visible .tag-index-label {
+  background-size: 100% 45%;
+}
+
+.tag-index-count {
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .post-entry-title a,
+  .tag-index-label {
+    transition: background-size 220ms ease-out;
+  }
+}
+
+/* Home: the small About me card where the curiosity tracker used to be */
+.about-note {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 320px;
+  padding: 16px 22px 16px 18px;
+  border: 1px solid var(--blue);
+  background: var(--yellow);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--blue) 18%, transparent);
+  color: var(--ink);
+  text-decoration: none;
+  rotate: -1deg;
+}
+
+.about-note .signifier {
+  margin-top: 4px;
+}
+
+.about-note-tape {
+  position: absolute;
+  top: -12px;
+  right: 24px;
+  width: 70px;
+  height: 22px;
+  background: var(--pink);
+  opacity: 0.9;
+  rotate: 5deg;
+}
+
+.about-note-text {
+  display: grid;
+  gap: 4px;
+}
+
+.about-note-label {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.about-note-sub {
+  color: var(--blue);
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-style: italic;
+}
+
+.about-note:hover,
+.about-note:focus-visible {
+  translate: -2px -2px;
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--blue) 26%, transparent);
+}
+
+.about-note:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.index-archive-note {
+  margin: 18px 0 0;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+/* Archive: old pages, each on a taped card */
+.archive-list {
   display: grid;
   gap: 44px;
   margin: 14px 0 0;
@@ -2533,32 +2863,17 @@ video.album-media {
   list-style: none;
 }
 
-.post-card a {
+.archive-item {
   position: relative;
-  display: grid;
-  gap: 6px;
-  padding: 18px 22px 20px;
+  padding: 20px 22px 24px;
   border: 1px solid var(--blue);
   background: var(--paper);
   box-shadow: 4px 4px 0 color-mix(in srgb, var(--blue) 18%, transparent);
-  color: var(--ink);
-  text-decoration: none;
-  transition: translate 150ms ease, box-shadow 150ms ease;
+  rotate: 0.5deg;
 }
 
-.post-card-1 a { rotate: 0.6deg; }
-.post-card-2 a { background: var(--yellow); rotate: -0.6deg; }
-.post-card-3 a { rotate: -0.3deg; }
-
-.post-card a:hover,
-.post-card a:focus-visible {
-  translate: -2px -2px;
-  box-shadow: 6px 6px 0 color-mix(in srgb, var(--blue) 26%, transparent);
-}
-
-.post-tape {
+.archive-tape {
   position: absolute;
-  z-index: 1;
   top: -13px;
   left: 50%;
   width: 90px;
@@ -2566,69 +2881,45 @@ video.album-media {
   background: var(--yellow);
   opacity: 0.9;
   translate: -50% 0;
-  rotate: 3deg;
+  rotate: -3deg;
 }
 
-.post-card-2 .post-tape {
-  background: var(--pink);
-}
-
-.post-print {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  margin-bottom: 10px;
-  border: 6px solid var(--paper);
-  outline: 1px solid var(--blue);
-  background: var(--dot);
-}
-
-.post-print img {
-  object-fit: cover;
-}
-
-.post-date {
+.archive-since {
+  margin: 0;
   color: var(--blue);
   font-family: var(--font-source-serif), Georgia, serif;
   font-size: 0.9rem;
   font-style: italic;
 }
 
-.post-title {
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.2;
+.archive-title {
+  margin: 6px 0 8px;
+  font-size: 1.5rem;
 }
 
-.post-summary {
+.archive-title a {
+  color: var(--ink);
+}
+
+.archive-note {
+  margin: 0 0 24px;
   font-family: var(--font-source-serif), Georgia, serif;
   line-height: 1.5;
 }
 
-.post-read {
-  margin-top: 6px;
-  color: var(--blue);
-  font-size: 0.95rem;
-  font-weight: 700;
+.archive-item .tracker-link {
+  margin-top: 24px;
 }
 
-.post-more,
-.post-fallback {
-  margin: 36px 0 0;
-  font-family: var(--font-source-serif), Georgia, serif;
-  font-style: italic;
+@media (max-width: 600px) {
+  .archive-item .tracker {
+    flex-direction: column;
+    gap: 16px;
+  }
 }
 
-.post-more a,
-.post-fallback a {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-style: normal;
-  font-weight: 700;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .post-card a {
-    transition: none;
+@media (prefers-reduced-motion: no-preference) {
+  .about-note {
+    transition: translate 150ms ease, box-shadow 150ms ease;
   }
 }

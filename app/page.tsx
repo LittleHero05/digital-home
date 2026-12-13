@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { ContactFooter } from "@/components/ContactFooter";
-import { CuriosityTracker } from "@/components/CuriosityTracker";
 import { Polaroid } from "@/components/Polaroid";
 import { Signifier } from "@/components/Signifier";
 import { Spread } from "@/components/Spread";
 import { formatNotebookDate } from "@/lib/dates";
-import { greeting, indexSections, logDate, logEntries, polaroid } from "@/content/home";
+import { aboutNote, greeting, indexSections, logDate, logEntries, polaroid } from "@/content/home";
 
 export default function Home() {
   return (
@@ -47,7 +46,14 @@ export default function Home() {
               ))}
             </ul>
 
-            <CuriosityTracker />
+            <Link className="about-note" href={aboutNote.href}>
+              <span className="about-note-tape" aria-hidden="true" />
+              <Signifier kind="important" />
+              <span className="about-note-text">
+                <span className="about-note-label">{aboutNote.label}</span>
+                <span className="about-note-sub">{aboutNote.sub} →</span>
+              </span>
+            </Link>
           </div>
         }
         right={
@@ -75,6 +81,9 @@ export default function Home() {
             </nav>
             <p className="index-key-note">
               every dot, circle, dash and star on these pages means the same thing as the one next to it here.
+            </p>
+            <p className="index-archive-note">
+              older pages live in the <Link href="/archive">archive</Link>.
             </p>
           </div>
         }

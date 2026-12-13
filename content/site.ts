@@ -4,4 +4,5 @@ export const sectionsReady = {
   projects: true,
   gallery: true,
   blog: true,
+  library: false,
 };

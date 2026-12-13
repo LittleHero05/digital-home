@@ -1,0 +1,40 @@
+export const meta = {
+  title: "How to add a post to this blog",
+  date: "2026-12-13",
+  tags: ["how-to", "meta"],
+  summary: "A sample post that shows how posts work here. Delete it once the first real post is up.",
+  sample: true,
+};
+
+This is a **sample post**. It is here so the blog, tag and archive pages have something to show. Swap it for a real post whenever you like.
+
+Every post is one `.mdx` file in `content/posts/`. Big essays and two-line how-tos work the same way.
+
+## 1. Write the file
+
+Make a new file, for example `content/posts/my-first-post.mdx`. The file name becomes the address: `/blog/my-first-post`.
+
+Start it with the post's details, then write in Markdown underneath:
+
+```mdx
+export const meta = {
+  title: "My first post",
+  date: "2026-12-20",
+  tags: ["notes", "toronto"],
+  summary: "One line that shows on the tag and archive pages.",
+};
+
+Plain Markdown from here: **bold**, _italics_, [links](https://example.com), lists, code.
+```
+
+## 2. List it
+
+Add two lines to `content/blog.ts`: an `import` for the file and one entry in the `posts` list. Newest posts show first on their own, so the order of the list does not matter.
+
+## 3. Tags
+
+Tags are plain words. A new tag gets its own page the moment a post uses it, and the tags page counts how many posts each one has.
+
+- keep tags short and lowercase
+- two or three per post is plenty
+- reuse old tags when they fit, so the tag pages stay useful

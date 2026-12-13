@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function SudokuPage() {
   return (
     <>
-      <InnerNav path={["sudoku"]} />
+      <InnerNav path={["archive", "sudoku"]} />
       <SudokuGame puzzles={puzzles} startDate={sudokuStartDate} difficulty={sudokuDifficulty} />
     </>
   );

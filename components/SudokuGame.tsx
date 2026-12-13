@@ -243,8 +243,8 @@ function Board({ today, puzzle, puzzleNumber, difficulty }: { today: string; puz
           </dl>
 
           {solved ? (
-            <Link className="sudoku-button" href="/">
-              ← back to the notebook
+            <Link className="sudoku-button" href="/archive">
+              ← back to the archive
             </Link>
           ) : (
             <div className="sudoku-controls">
