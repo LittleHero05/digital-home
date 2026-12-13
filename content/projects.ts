@@ -55,6 +55,21 @@ export const projects: Project[] = [
     links: [{ label: "read the report (pdf)", href: "/files/ontario-crime-report.pdf" }],
   },
   {
+    id: "rowbuddy",
+    title: "Row Buddy",
+    subtitle: "menu bar row counter for knitting & crochet",
+    status: "new · 2026",
+    blurb:
+      "A tiny Mac app that keeps your row count one click away while your pattern is open. It lights up pink the row before an increase, counts your increases for you, times your project, and opens your linked pattern PDF.",
+    tech: ["Swift", "SwiftUI", "AppKit", "macOS"],
+    image: {
+      src: "/images/projects/rowbuddy.png",
+      alt: "Row Buddy's menu bar panel in light and dark mode for a Cozy Hood project: row 40 highlighted in pink with “Increase on the next row”, 3 of 8 increases, the total time, and an Open Pattern button.",
+      position: "50% 50%",
+    },
+    links: [{ label: "github", href: "https://github.com/LittleHero05/rowBuddy" }],
+  },
+  {
     id: "swatch-journal",
     title: "Swatch Journal",
     subtitle: "yarn project visualizer",
