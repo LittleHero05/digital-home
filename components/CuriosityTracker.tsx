@@ -51,7 +51,7 @@ export function CuriosityTracker() {
           {digits.length} / {TRACKER_SIZE}
         </p>
         <p className="tracker-help">{full ? "all nine squares filled" : "one square per puzzle"}</p>
-        <Link className="tracker-link" href="/sudoku">
+        <Link className="tracker-link" href="/archive/sudoku">
           {full || solvedToday ? "today's puzzle →" : "fill today's →"}
         </Link>
       </div>

@@ -44,5 +44,12 @@ export const indexSections: IndexSection[] = [
   { kind: "task", label: "projects", sub: "things I've built", href: "/projects", page: "p. 04" },
   { kind: "event", label: "gallery", sub: "pictures & fragments", href: "/gallery", page: "p. 12" },
   { kind: "note", label: "blog", sub: "pins & thoughts", href: "/blog", page: "p. 20" },
-  { kind: "important", label: "about", sub: "a little context", href: "/about", page: "p. 32" },
+  { kind: "important", label: "library", sub: "books & reading", href: "/library", page: "p. 32" },
 ];
+
+// The small card on the left page (where the curiosity tracker used to be).
+export const aboutNote = {
+  label: "about me",
+  sub: "a little context, as a brain dump",
+  href: "/about",
+};
