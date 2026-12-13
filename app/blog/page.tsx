@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { BlogSidebar } from "@/components/BlogSidebar";
 import { ComingSoon } from "@/components/ComingSoon";
 import { InnerNav } from "@/components/InnerNav";
@@ -28,7 +27,7 @@ export default function BlogPage() {
         className="spread-blog"
         left={
           <>
-            <p className="page-eyebrow">notes from the margins</p>
+            <p className="page-eyebrow">notes</p>
             <h1 className="page-title">Blog</h1>
             <p className="page-blurb">{blogBlurb}</p>
             {ready && <BlogSidebar />}
@@ -37,10 +36,6 @@ export default function BlogPage() {
         right={
           ready ? (
             <>
-              <p className="blog-lede">
-                the latest posts, in full. looking for something older? try the{" "}
-                <Link href="/blog/archive">archive</Link> or <Link href="/blog/tags">tags</Link>.
-              </p>
               <div className="post-stack">
                 {latest.map((post) => (
                   <PostEntry key={post.slug} post={post} />

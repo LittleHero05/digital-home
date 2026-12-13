@@ -166,6 +166,17 @@ a {
   }
 }
 
+/* Blog: narrower left page, so posts get more room. */
+@media (min-width: 1024px) {
+  .spread-blog {
+    grid-template-columns: minmax(0, 2fr) 1px minmax(0, 3fr);
+  }
+
+  .spread-blog .spread-page-left {
+    padding-right: clamp(24px, 3.5vw, 48px);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .spread-shell {
     animation: page-in 500ms ease-out both;
@@ -2538,12 +2549,6 @@ video.album-media {
   font-size: 1.15rem;
 }
 
-.blog-lede {
-  margin: 0 0 40px;
-  font-family: var(--font-source-serif), Georgia, serif;
-  font-style: italic;
-}
-
 .post-stack {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -2562,9 +2567,9 @@ video.album-media {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 6px;
-  margin: 0;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--blue);
+  margin: 0 0 22px;
+  padding-top: 6px;
+  border-top: 1px solid var(--blue);
   color: var(--blue);
   font-family: var(--font-source-serif), Georgia, serif;
   font-size: 0.92rem;
@@ -2590,7 +2595,7 @@ video.album-media {
 }
 
 .post-entry-title {
-  margin: 12px 0 18px;
+  margin: 0 0 10px;
   font-size: 1.6rem;
   line-height: 1.2;
 }
@@ -2607,13 +2612,13 @@ video.album-media {
 }
 
 .post-page-title {
-  margin: 14px 0 0;
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  margin: 0 0 12px;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
   line-height: 1.05;
 }
 
 .post-back {
-  margin: 28px 0 0;
+  margin: 14px 0 0;
   font-weight: 700;
 }
 
@@ -2671,11 +2676,61 @@ video.album-media {
   font-style: italic;
 }
 
+.post-body {
+  display: flow-root;
+}
+
+/* Photos float beside the writing so the text wraps around them. */
 .post-body img {
+  display: block;
   max-width: 100%;
   height: auto;
-  border: 6px solid var(--paper);
+  margin: 0 0 1em;
+  border: 5px solid var(--paper);
   outline: 1px solid var(--blue);
+}
+
+.post-body .post-float {
+  float: right;
+  width: min(42%, 210px);
+  margin: 0.35em 0 0.8em 1.4em;
+}
+
+.post-body .post-float-left {
+  float: left;
+  margin: 0.35em 1.4em 0.8em 0;
+}
+
+.post-body .post-float img {
+  width: 100%;
+  margin: 0;
+}
+
+.post-body .post-float img + img {
+  margin-top: 10px;
+}
+
+/* Two photos side by side in one float. */
+.post-body .post-float-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+  width: min(46%, 250px);
+}
+
+.post-body .post-float-pair img + img {
+  margin-top: 0;
+}
+
+@media (max-width: 560px) {
+  .post-body .post-float,
+  .post-body .post-float-left,
+  .post-body .post-float-pair {
+    float: none;
+    width: min(100%, 260px);
+    margin: 0 0 1em;
+  }
 }
 
 .post-body code {
@@ -2714,9 +2769,12 @@ video.album-media {
   list-style: none;
 }
 
+.post-index .post-meta {
+  margin: 6px 0 0;
+}
+
 .post-index-title {
   display: inline-block;
-  margin-top: 8px;
   color: var(--ink);
   font-size: 1.25rem;
   font-weight: 700;

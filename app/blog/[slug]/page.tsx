@@ -35,9 +35,7 @@ export default async function PostPage({ params }: PostPageProps) {
         className="spread-blog spread-post"
         left={
           <>
-            <PostMeta post={post} />
-            <h1 className="post-page-title">{post.title}</h1>
-            {post.summary && <p className="page-blurb">{post.summary}</p>}
+            <p className="page-eyebrow">from the blog</p>
             <p className="post-back">
               <Link href="/blog">← all posts</Link>
             </p>
@@ -45,8 +43,12 @@ export default async function PostPage({ params }: PostPageProps) {
           </>
         }
         right={
-          <article className="post-body">
-            <Body />
+          <article>
+            <h1 className="post-page-title">{post.title}</h1>
+            <PostMeta post={post} />
+            <div className="post-body">
+              <Body />
+            </div>
           </article>
         }
       />
