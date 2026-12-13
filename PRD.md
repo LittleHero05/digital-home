@@ -76,7 +76,7 @@ Pastel yellow is a fill or highlight color only, never text color.
 - <1024px: the two pages stack into one column
 
 ## Content model
-- Blog: each post is an `.mdx` file in `/content/posts/` that starts with `export const meta = { title, date, tags, summary }`, then Markdown. Posts are listed (one import + one line each) in `/content/blog.ts`; pages sort them newest first. Tags are plain lowercase words; each tag in use gets a page. A post marked `sample: true` shows a "sample post" label. Post photos go in `/public/images/blog/<slug>/`; wrap two in `<div className="post-photo-row">` to show them side by side.
+- Blog: each post is an `.mdx` file in `/content/posts/` that starts with `export const meta = { title, date, tags, summary }`, then Markdown. Posts are listed (one import + one line each) in `/content/blog.ts`; pages sort them newest first. Tags are plain lowercase words; each tag in use gets a page. A post marked `sample: true` shows a "sample post" label. Post photos go in `/public/images/blog/<slug>/`; wrap each in `<div className="post-float">` (add `post-float-left` to put it on the left, or `post-float-pair` around two photos to set them side by side) so the writing wraps around it. Blog pages use a narrower left page.
 - Library: placeholder for now. Later: shelves from the Goodreads CSV export and reading stats from KOReader.
 - Archive: archived pages listed in `/content/archive.ts`.
 - Projects: typed array in `/content/projects.ts` (`title`, `blurb`, `tags`, `image`, `links`). Links to pages on this site open in place; other links open in a new tab.
