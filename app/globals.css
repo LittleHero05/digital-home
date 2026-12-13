@@ -2546,7 +2546,15 @@ video.album-media {
 
 .post-stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 64px;
+}
+
+/* Grid items grow to fit their widest line by default; this keeps a long
+   code line scrolling inside its box instead of pushing the page wider. */
+.post-entry,
+.post-body {
+  min-width: 0;
 }
 
 .post-meta {
