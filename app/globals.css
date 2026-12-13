@@ -2671,8 +2671,22 @@ video.album-media {
   font-style: italic;
 }
 
+.post-body .post-photo-row img {
+  margin: 0;
+}
+
+.post-photo-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  margin: 0 0 1.1em;
+}
+
 .post-body img {
+  display: block;
   max-width: 100%;
+  margin: 0 0 1.1em;
   height: auto;
   border: 6px solid var(--paper);
   outline: 1px solid var(--blue);
