@@ -2562,9 +2562,9 @@ video.album-media {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 6px;
-  margin: 0;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--blue);
+  margin: 0 0 22px;
+  padding-top: 6px;
+  border-top: 1px solid var(--blue);
   color: var(--blue);
   font-family: var(--font-source-serif), Georgia, serif;
   font-size: 0.92rem;
@@ -2590,7 +2590,7 @@ video.album-media {
 }
 
 .post-entry-title {
-  margin: 12px 0 18px;
+  margin: 0 0 10px;
   font-size: 1.6rem;
   line-height: 1.2;
 }
@@ -2607,13 +2607,13 @@ video.album-media {
 }
 
 .post-page-title {
-  margin: 14px 0 0;
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  margin: 0 0 12px;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
   line-height: 1.05;
 }
 
 .post-back {
-  margin: 28px 0 0;
+  margin: 14px 0 0;
   font-weight: 700;
 }
 
@@ -2678,14 +2678,15 @@ video.album-media {
 .post-photo-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
+  max-width: 400px;
   align-items: start;
   margin: 0 0 1.1em;
 }
 
 .post-body img {
   display: block;
-  max-width: 100%;
+  max-width: min(100%, 380px);
   margin: 0 0 1.1em;
   height: auto;
   border: 6px solid var(--paper);
@@ -2728,9 +2729,12 @@ video.album-media {
   list-style: none;
 }
 
+.post-index .post-meta {
+  margin: 6px 0 0;
+}
+
 .post-index-title {
   display: inline-block;
-  margin-top: 8px;
   color: var(--ink);
   font-size: 1.25rem;
   font-weight: 700;
